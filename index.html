@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matrix text effect</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        height: 100svh;
+        width: 100%;
+        display: grid;
+        place-items: center;
+        background-color: #121212;
+      }
+      p {
+        font-size: 4vw;
+        font-weight: 800;
+        color: green;
+        font-family: monospace;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Hello user, welcome to my github page.</p>
+    <script>
+      const paraTag = document.querySelector("p");
+      let text = paraTag.textContent;
+      let intervalId;
+      const latters =
+        "ABCDEFGHIJKLMNOPQRSTWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()";
+
+      function runEffect() {
+        if (intervalId) clearInterval(intervalId);
+
+        let iteration = 0;
+        function matricEffect() {
+          const str = text
+            .split("")
+            .map((item, index) => {
+              if (index < iteration) {
+                return item;
+              }
+              return latters[Math.floor(Math.random() * latters.length)];
+            })
+            .join("");
+          paraTag.innerText = str;
+          iteration += 0.4;
+          if (iteration > latters.length) {
+            clearInterval(intervalId);
+          }
+        }
+        intervalId = setInterval(matricEffect, 30);
+      }
+      paraTag.addEventListener("mouseenter", runEffect);
+    </script>
+  </body>
+</html>
